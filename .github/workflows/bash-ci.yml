@@ -1,0 +1,17 @@
+name: Bash CI Pipeline
+
+on:
+  push:
+    branches: ["main"]
+    paths:
+      - "**.sh"
+
+jobs:
+  shellcheck-test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+      - name: Run ShellCheck on .sh files
+        run: shellcheck *.sh
+
