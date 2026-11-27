@@ -19,10 +19,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-      - name: Check index.html content
-        run: |
-          test -f index.html
-          grep -q "Hello from CD lab" index.html
+      - name: Validate HTML syntax
+        uses: Cyb3r-Jak3/html5validator-action@v7.2.0
 
   cd-deploy:
     needs: ci-test
